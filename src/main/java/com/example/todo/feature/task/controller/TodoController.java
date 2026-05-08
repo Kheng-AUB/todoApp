@@ -1,7 +1,7 @@
-package com.example.todo.controller;
+package com.example.todo.feature.task.controller;
 
-import com.example.todo.entity.Todo;
-import com.example.todo.service.TodoService;
+import com.example.todo.feature.task.entity.Todo;
+import com.example.todo.feature.task.service.TodoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

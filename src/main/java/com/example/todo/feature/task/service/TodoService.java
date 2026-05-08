@@ -1,7 +1,7 @@
-package com.example.todo.service;
+package com.example.todo.feature.task.service;
 
-import com.example.todo.entity.Todo;
-import com.example.todo.repository.TodoRepository;
+import com.example.todo.feature.task.entity.Todo;
+import com.example.todo.feature.task.repository.TodoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

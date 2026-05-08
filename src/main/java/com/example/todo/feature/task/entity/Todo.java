@@ -1,4 +1,4 @@
-package com.example.todo.entity;
+package com.example.todo.feature.task.entity;
 
 import jakarta.persistence.*;
 

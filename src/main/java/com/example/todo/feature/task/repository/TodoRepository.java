@@ -1,6 +1,6 @@
-package com.example.todo.repository;
+package com.example.todo.feature.task.repository;
 
-import com.example.todo.entity.Todo;
+import com.example.todo.feature.task.entity.Todo;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
