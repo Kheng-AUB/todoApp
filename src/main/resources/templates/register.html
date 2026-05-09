@@ -1,22 +1,103 @@
 <!DOCTYPE html>
 <html xmlns:th="http://thymeleaf.org">
 <head>
-    <title>User Register Application</title>
+    <title>Register - User Application</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+            transform: translateY(-1px);
+        }
+    </style>
 </head>
-<body>
-    <form th:action="@{/register}" th:object="${userInfo}" method="post">
-        <input type="text" th:field=*{userName} name="userName" placeholder="Enter your username">
-        <p style="color:red;" th:if="${#fields.hasErrors('userName')}" th:errors=*{userName}></p>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center py-12 px-4">
 
-        <input type="text" th:field=*{email} name="email" placeholder="Enter your email">
-        <p style="color:red;" th:if="${#fields.hasErrors('email')}" th:errors=*{email}></p>
+<div class="max-w-md w-full">
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
 
-        <input type="password" th:field=*{password} name="password" placeholder="Enter your password">
-        <p style="color:red;" th:if="${#fields.hasErrors('password')}" th:errors=*{password}></p>
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-6 text-white">
+            <h1 class="text-3xl font-bold text-center">Create Account</h1>
+            <p class="text-blue-100 text-center mt-2">Join us today</p>
+        </div>
 
-        <button type="submit">Submit</button>
-    </form>
+        <!-- Form -->
+        <form th:action="@{/register}" th:object="${userInfo}" method="post" class="p-8 space-y-6">
+
+            <!-- Username -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-user mr-2"></i> Username
+                </label>
+                <input type="text"
+                       th:field="*{userName}"
+                       name="userName"
+                       placeholder="Choose a username"
+                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none text-gray-800">
+                <p style="color:red;" class="text-sm mt-1"
+                   th:if="${#fields.hasErrors('userName')}"
+                   th:errors="*{userName}"></p>
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-envelope mr-2"></i> Email Address
+                </label>
+                <input type="email"
+                       th:field="*{email}"
+                       name="email"
+                       placeholder="you@example.com"
+                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none text-gray-800">
+                <p style="color:red;" class="text-sm mt-1"
+                   th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"></p>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-lock mr-2"></i> Password
+                </label>
+                <input type="password"
+                       th:field="*{password}"
+                       name="password"
+                       placeholder="Create a strong password"
+                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none text-gray-800">
+                <p style="color:red;" class="text-sm mt-1"
+                   th:if="${#fields.hasErrors('password')}"
+                   th:errors="*{password}"></p>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                    class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700
+                               text-white font-semibold py-4 rounded-xl transition-all duration-200
+                               flex items-center justify-center gap-2 text-lg shadow-md hover:shadow-lg">
+                <i class="fas fa-user-plus"></i>
+                Create Account
+            </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="px-8 py-4 bg-gray-50 border-t text-center text-sm text-gray-500">
+            Already have an account?
+            <a href="/login" class="text-blue-600 hover:text-blue-700 font-medium">Sign in</a>
+        </div>
+    </div>
+
+    <!-- Optional: Extra info -->
+    <p class="text-center text-gray-500 text-xs mt-6">
+        Your data is safe with us
+    </p>
+</div>
+
 </body>
 </html>

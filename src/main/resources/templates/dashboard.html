@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-800">Admin Dashboard</h1>
+            <p class="text-gray-600 mt-1">Manage All Users</p>
+        </div>
+        <a href="/login"
+           class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl flex items-center gap-2 transition">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-lg overflow-hidden">
+        <div class="px-8 py-6 border-b bg-gray-50 flex justify-between items-center">
+            <h2 class="text-2xl font-semibold text-gray-700">All Registered Users</h2>
+            <span class="bg-blue-100 text-blue-700 px-5 py-2 rounded-full text-sm font-medium"
+                  th:text="${users.size()} + ' Users'"></span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-5 text-left">ID</th>
+                    <th class="px-6 py-5 text-left">Username</th>
+                    <th class="px-6 py-5 text-left">Email</th>
+                    <th class="px-6 py-5 text-center">Status</th>
+                    <th class="px-6 py-5 text-left">Registered Date</th>
+                    <th class="px-6 py-5 text-left">Last Updated</th>
+                    <th class="px-6 py-5 text-center">Actions</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y" th:each="user : ${users}">
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-5 font-medium text-gray-700" th:text="${user.id}"></td>
+                    <td class="px-6 py-5 font-medium" th:text="${user.userName}"></td>
+                    <td class="px-6 py-5 text-gray-600" th:text="${user.email}"></td>
+
+                    <!-- Status -->
+                    <td class="px-6 py-5 text-center">
+                            <span th:if="${user.active}"
+                                  class="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-2xl text-sm font-medium">
+                                <i class="fas fa-check-circle"></i> Active
+                            </span>
+                        <span th:if="${not user.active}"
+                              class="inline-flex items-center gap-2 bg-red-100 text-red-700 px-4 py-2 rounded-2xl text-sm font-medium">
+                                <i class="fas fa-times-circle"></i> Inactive
+                            </span>
+                    </td>
+
+                    <!-- Registered Date -->
+                    <td class="px-6 py-5 text-sm text-gray-600"
+                        th:text="${user.inputDate != null} ? ${#temporals.format(user.inputDate, 'dd MMM yyyy HH:mm')} : 'N/A'">
+                    </td>
+
+                    <!-- Last Updated -->
+                    <td class="px-6 py-5 text-sm text-gray-600"
+                        th:text="${user.updateDate != null} ? ${#temporals.format(user.updateDate, 'dd MMM yyyy HH:mm')} : 'N/A'">
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="px-6 py-5 text-center">
+                        <div class="flex items-center justify-center gap-5">
+                            <!-- Edit -->
+                            <a th:href="@{/edit/{id}(id=${user.id})}"
+                               class="text-blue-600 hover:text-blue-700 transition">
+                                <i class="fas fa-edit text-xl"></i>
+                            </a>
+
+                            <!-- Toggle Status -->
+                            <form th:action="@{/toggle-status/{id}(id=${user.id})}" method="post" style="display:inline;">
+                                <button type="submit"
+                                        class="transition hover:scale-110"
+                                        onclick="return confirm('Toggle status for ' + [[${user.userName}]] + '?')">
+                                    <i th:class="${user.active} ? 'fas fa-toggle-on text-green-600 text-2xl' : 'fas fa-toggle-off text-gray-400 text-2xl'"></i>
+                                </button>
+                            </form>
+
+                            <!-- Delete -->
+                            <form th:action="@{/delete/{id}(id=${user.id})}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Delete user ' + [[${user.userName}]] + ' permanently?')">
+                                <button type="submit" class="text-red-500 hover:text-red-700 transition">
+                                    <i class="fas fa-trash text-xl"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
